@@ -1,0 +1,48 @@
+<%- include('partials/head') %>
+<%- include('partials/nav') %>
+
+<main id="main" class="flex-grow-1 py-4">
+  <div class="container about">
+    <h1 class="h2 mb-4">About SkyCast</h1>
+
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <p>SkyCast is a simple weather explorer. You can search for any city in the world, see the current
+          conditions, a 24-hour chart and a 7-day forecast, and save your favourite cities so they are one click away.</p>
+
+        <h2 class="h5 mt-4">How it works</h2>
+        <ul>
+          <li><strong>Server:</strong> Node.js with Express handles routing for every page and shows a 404 page for unknown addresses.</li>
+          <li><strong>Templating:</strong> EJS templates share one header, navigation bar and footer across all pages.</li>
+          <li><strong>Front end:</strong> Bootstrap 5 for layout and styling, jQuery for events, AJAX requests and DOM updates, and Chart.js for the hourly chart.</li>
+          <li><strong>Data:</strong> live weather from the free Open-Meteo APIs.</li>
+          <li><strong>Favourites:</strong> saved in your browser with localStorage, so no account is needed.</li>
+        </ul>
+
+        <h2 class="h5 mt-4">Accessibility</h2>
+        <p>The site uses semantic HTML landmarks, a skip link, labelled form controls, live regions for loading
+          messages and good colour contrast. It works with a keyboard and on small screens.</p>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h2 class="h5">Data sources</h2>
+            <ul class="list-unstyled mb-3">
+              <li class="mb-2"><i class="bi bi-geo-alt text-sky me-1" aria-hidden="true"></i>
+                <a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Open-Meteo Geocoding API</a> - finds cities by name</li>
+              <li><i class="bi bi-cloud-sun text-sky me-1" aria-hidden="true"></i>
+                <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Open-Meteo Forecast API</a> - current, hourly and daily weather</li>
+            </ul>
+            <h2 class="h6">Limitations</h2>
+            <p class="small text-muted mb-0">Open-Meteo is free for non-commercial use and needs no API key, but it limits
+              the number of requests per day. Forecasts are model data and may differ slightly from local weather stations.
+              Favourites are stored per browser, so they do not move between devices.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

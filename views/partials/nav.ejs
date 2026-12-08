@@ -1,0 +1,32 @@
+<!-- Main navigation, shared by every page -->
+<header>
+  <nav class="navbar navbar-expand-md navbar-dark bg-sky shadow-sm" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="/">
+        <i class="bi bi-cloud-sun-fill me-1" aria-hidden="true"></i> SkyCast
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link <%= activePage === 'home' ? 'active' : '' %>" href="/"
+               <%- activePage === 'home' ? 'aria-current="page"' : '' %>>Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link <%= activePage === 'favourites' ? 'active' : '' %>" href="/favourites"
+               <%- activePage === 'favourites' ? 'aria-current="page"' : '' %>>
+              Favourites <span class="badge bg-light text-dark ms-1" id="favCount" aria-label="saved cities">0</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link <%= activePage === 'about' ? 'active' : '' %>" href="/about"
+               <%- activePage === 'about' ? 'aria-current="page"' : '' %>>About</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

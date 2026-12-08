@@ -1,0 +1,25 @@
+<%- include('partials/head') %>
+<%- include('partials/nav') %>
+
+<main id="main" class="flex-grow-1 py-4">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <h1 class="h2 mb-0">Your saved cities</h1>
+      <button type="button" id="clearFavs" class="btn btn-outline-danger btn-sm d-none">
+        <i class="bi bi-trash" aria-hidden="true"></i> Remove all
+      </button>
+    </div>
+
+    <!-- Shown when there are no saved cities -->
+    <div id="emptyState" class="text-center text-muted py-5 d-none">
+      <i class="bi bi-star display-4 d-block mb-3" aria-hidden="true"></i>
+      <p class="mb-3">You haven't saved any cities yet. Open a city and press <strong>Save</strong> to add it here.</p>
+      <a href="/" class="btn btn-primary">Find a city</a>
+    </div>
+
+    <!-- Saved city cards are added here by favourites.js -->
+    <div id="favList" class="row g-4" aria-live="polite"></div>
+  </div>
+</main>
+
+<%- include('partials/footer', { pageScript: 'favourites.js' }) %>

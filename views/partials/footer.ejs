@@ -1,0 +1,22 @@
+<!-- Shared footer and scripts -->
+<footer class="mt-auto py-3 bg-light border-top">
+  <div class="container text-center small text-muted">
+    SkyCast &middot; CE2000 Dynamic Web Technologies &middot;
+    Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+  </div>
+</footer>
+
+<!-- jQuery, Bootstrap JS and Chart.js libraries -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<% if (typeof useChart !== 'undefined' && useChart) { %>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<% } %>
+
+<!-- Shared helper functions (API calls, favourites, weather codes) -->
+<script src="/js/common.js"></script>
+<% if (typeof pageScript !== 'undefined' && pageScript) { %>
+<script src="/js/<%= pageScript %>"></script>
+<% } %>
+</body>
+</html>

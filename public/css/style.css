@@ -1,0 +1,114 @@
+/* ==========================================================
+   SkyCast custom styles
+   Bootstrap 5 does most of the layout; this file adds the
+   brand colours and a few custom components.
+   ========================================================== */
+
+:root {
+  --sky: #1565c0;
+  --sky-dark: #0d47a1;
+  --sky-light: #e3f2fd;
+}
+
+/* ---------- Brand colours ---------- */
+.bg-sky { background-color: var(--sky-dark); }
+.text-sky { color: var(--sky); }
+
+/* Skip link appears at the top when focused with the keyboard */
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2000;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  border-radius: 0.375rem;
+}
+
+/* Clear focus outline for keyboard users */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #ffb300;
+  outline-offset: 2px;
+}
+
+/* ---------- Home page ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--sky-dark), #1e88e5 60%, #4fc3f7);
+}
+
+.search-box { max-width: 640px; }
+
+/* Suggestion dropdown under the search box */
+.suggestions {
+  position: absolute;
+  top: 3.1rem;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.suggestions .list-group-item { cursor: pointer; }
+.suggestions .list-group-item.active-suggestion { background-color: var(--sky-light); }
+
+/* Featured city cards lift slightly on hover */
+.city-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border: 0;
+}
+
+.city-card:hover,
+.city-card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12) !important;
+}
+
+/* ---------- City page ---------- */
+.current-card { border-left: 6px solid var(--sky); }
+
+.stat {
+  background: var(--sky-light);
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: #455a64;
+}
+
+.stat-value {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.chart-wrap {
+  position: relative;
+  height: 280px;
+}
+
+.day-card {
+  text-align: center;
+  border: 0;
+  background: #fff;
+}
+
+.day-card .weather-icon { font-size: 2rem; }
+
+.day-card.today { background: var(--sky-light); }
+
+/* Bootstrap stops at 6 columns, so this adds a 7-column row for the week on large screens */
+@media (min-width: 992px) {
+  .row-cols-lg-7 > * {
+    flex: 0 0 auto;
+    width: calc(100% / 7);
+  }
+}
+
+/* ---------- About page ---------- */
+.about li { margin-bottom: 0.4rem; }
