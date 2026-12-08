@@ -1,0 +1,17 @@
+{
+  "name": "skycast-weather-explorer",
+  "version": "1.0.0",
+  "description": "CE2000 Dynamic Web Technologies coursework - a weather explorer that uses the Open-Meteo API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  },
+  "license": "MIT"
+}
